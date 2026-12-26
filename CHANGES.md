@@ -17,6 +17,7 @@ base and are not listed. Details of every change: `git show <commit>`.
 | Guild orders mailed at a mailbox, sent items counted | `79486d9` | – (with `Playerbot.GuildOrders.Enable`) | – | ClassicGuildOrder | open |
 | Professions without a trainer | `93fe029` | `Playerbot.Professions.AutoLearn` (0) | – | ClassicCraftPlan | open |
 | ForeverBots Panel 2.12.0-beta7 | `c6ee94c` | – | – | outside the repository | open |
+| ForeverBots Panel 2.12.0-beta9: Go Loot buttons in one place | `9cbf403` | – | – | outside the repository | open |
 
 Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
 
