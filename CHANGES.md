@@ -1,0 +1,56 @@
+# Our changes to PlayerbotV2
+
+Base: Karrz's version 0.1.44 (branch `PlayerbotV2-upstream/0.1.44`). Earlier contributions of ours, such as the self bot, are already part of that
+base and are not listed. Details of every change: `git show <commit>`.
+
+"Default" is the value in `playerbot.conf.dist`. "Open" means: on the beta server, not confirmed in game.
+
+## New features, December 26, 2026
+
+| Feature | Commit | Switches (default) | Database | Unit tests | Game test |
+|---|---|---|---|---|---|
+| Prepare for Adventure: tools and potions | `74d3d39` | `Playerbot.Remote.Prep.PotionDelivery` (0) | – | ClassicRemotePrep, ClassicRemoteSupply | open |
+| Go Loot | `828cb9e` | `Playerbot.Remote.GoLoot.Enable` (0) | – | ClassicGoLoot | first test failed, corrected, open |
+| Raid Inventory: trade or mail items | `c7d5b30` | `Playerbot.Remote.GetItems.Enable` (0) | – | ClassicRemoteGet | open |
+| Transmog for bots | `fe8a505` | `Playerbot.Remote.Wardrobe.Enable` (0), `Playerbot.Remote.Wardrobe.AltBots.Enable` (0) | 0085 | ClassicWardrobe (rules only) | open |
+| Guild orders with parts and log | `1665f28` | `Playerbot.GuildOrders.Enable` (0), `.MaxCount` (100), `.CraftParts` (0), `.AuctionMaxGold` (0) | 0085 | ClassicGuildOrder, ClassicCraftPlan | open |
+| Professions without a trainer | `93fe029` | `Playerbot.Professions.AutoLearn` (0) | – | ClassicCraftPlan | open |
+| ForeverBots Panel 2.12.0-beta7 | `c6ee94c` | – | – | outside the repository | open |
+
+Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
+
+## Earlier changes, December 21 to 24, 2026
+
+| Change | Commit | Switches (default) |
+|---|---|---|
+| Self bot's player counts as a human; no bandages without cloth | `4a4b125` | – |
+| World-boss response | `37c1902` | `Playerbot.WorldBoss.Enable` (**1**) and eleven more |
+| Vendor runs walk to the live vendor | `7ef7682` | – |
+| All Bots: sell, share gear and quest items, quest loot | `88d462a` | `Playerbot.Remote.Sales.*`, `.GearShare.*`, `.QuestShare.*`, `.QuestLoot.Enable` (main switches 0) |
+| Class quest kit for alt bots | `6c612df` | `Playerbot.AltBots.ClassQuestKit.Enable` (0), `Playerbot.ClassQuests.MarkDone.Enable` (0) |
+| Prepare for Adventure: a fight holds the run | `81771fd` | – |
+| Hunter pets of the region | `a40b66f` | `Playerbot.HunterPet.Region.Enable` (0), `.Region.Families` |
+| No walk to a cancelled summoning portal | `53bdfe6` | – |
+| `focus` pins an enemy (#477) | `6d4075d` | – |
+
+## Interfaces for other modules of ours
+
+| Change | Commits | Module |
+|---|---|---|
+| WarBoard: orders for world bots | `7bc22fb`, `e290aed`, `221a3d2`, `edb8bd9`, `ee5e8e8` | Living Factions |
+| Prices from the auction house module | `f11d4cb` | Auction House Bot |
+| Comments only | `a33f1c9`, `dca9d62`, `bbed38b` | SelfBot Remaster, Dungeon Ascension, Massive Battlegrounds |
+
+## Before you take something over
+
+- **A core hook is needed for one commit:** `f11d4cb` calls `ScriptMgr::GetAuctionMarketPrice`, which core 0.1.44 does not have. Leave that
+  commit out on such a core.
+- **The new features were built and tested together,** at the end of the line. The commits split them by topic afterwards and were not built one
+  by one. Take them in their order.
+- **New `.cpp` files:** run CMake again before building.
+- **Defaults:** all new switches are off, only the world-boss response is on.
+- **Origin:** the guild orders follow an idea of TortoiseBots (AGPL-3.0). No code was copied.
+
+## Not in this repository
+
+Changes outside the bot module: core fixes, the modules named above and Progress Together. They have their own repositories or pull requests.
