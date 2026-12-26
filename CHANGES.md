@@ -14,6 +14,7 @@ base and are not listed. Details of every change: `git show <commit>`.
 | Raid Inventory: trade or mail items | `c7d5b30` | `Playerbot.Remote.GetItems.Enable` (0) | – | ClassicRemoteGet | open |
 | Transmog for bots | `fe8a505` | `Playerbot.Remote.Wardrobe.Enable` (0), `Playerbot.Remote.Wardrobe.AltBots.Enable` (0) | 0085 | ClassicWardrobe (rules only) | open |
 | Guild orders with parts and log | `1665f28` | `Playerbot.GuildOrders.Enable` (0), `.MaxCount` (100), `.CraftParts` (0), `.AuctionMaxGold` (0) | 0085 | ClassicGuildOrder, ClassicCraftPlan | open |
+| Guild orders mailed at a mailbox, sent items counted | `79486d9` | – (with `Playerbot.GuildOrders.Enable`) | – | ClassicGuildOrder | open |
 | Professions without a trainer | `93fe029` | `Playerbot.Professions.AutoLearn` (0) | – | ClassicCraftPlan | open |
 | ForeverBots Panel 2.12.0-beta7 | `c6ee94c` | – | – | outside the repository | open |
 
