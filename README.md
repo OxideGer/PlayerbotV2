@@ -3,6 +3,7 @@
 Private working repository: the bot module of ForeverCore by Karrz, plus everything we changed, one documented commit per topic.
 
 - **What did we change?** [CHANGES.md](CHANGES.md): every change with its commit, switches, database and test state.
+- **Every new feature in detail:** [FEATURES.md](FEATURES.md): use, inner workings, switches, database, messages, limits and open points.
 - **How does one change work?** `git show <commit>`. Every commit text has the purpose, how it works, switches, database, tests, known
   limits and the files.
 - **Only our changes:** `git diff PlayerbotV2-upstream/0.1.44 PlayerbotV2-dev`

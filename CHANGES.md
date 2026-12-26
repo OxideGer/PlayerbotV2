@@ -3,6 +3,8 @@
 Base: Karrz's version 0.1.44 (branch `PlayerbotV2-upstream/0.1.44`). Earlier contributions of ours, such as the self bot, are already part of that
 base and are not listed. Details of every change: `git show <commit>`.
 
+The new features in detail: [FEATURES.md](FEATURES.md).
+
 "Default" is the value in `playerbot.conf.dist`. "Open" means: on the beta server, not confirmed in game.
 
 ## New features, December 26, 2026
