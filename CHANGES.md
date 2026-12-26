@@ -12,8 +12,8 @@ base and are not listed. Details of every change: `git show <commit>`.
 | Prepare for Adventure: tools and potions | `74d3d39` | `Playerbot.Remote.Prep.PotionDelivery` (0) | – | ClassicRemotePrep, ClassicRemoteSupply | open |
 | Go Loot | `828cb9e` | `Playerbot.Remote.GoLoot.Enable` (0) | – | ClassicGoLoot | first test failed, corrected, open |
 | Raid Inventory: trade or mail items | `c7d5b30` | `Playerbot.Remote.GetItems.Enable` (0) | – | ClassicRemoteGet | open |
-| Transmog for bots | `fe8a505` | `Playerbot.Remote.Wardrobe.Enable` (0), `Playerbot.Remote.Wardrobe.AltBots.Enable` (0) | 0085 | ClassicWardrobe (rules only) | open |
-| Guild orders with parts and log | `1665f28` | `Playerbot.GuildOrders.Enable` (0), `.MaxCount` (100), `.CraftParts` (0), `.AuctionMaxGold` (0) | 0085 | ClassicGuildOrder, ClassicCraftPlan | open |
+| Transmog for bots | `fe8a505` | `Playerbot.Remote.Wardrobe.Enable` (0), `Playerbot.Remote.Wardrobe.AltBots.Enable` (0) | 0085 | ClassicWardrobe (rules only) | companions: works as reported by the player; own characters played as bots: open |
+| Guild orders with parts and log | `1665f28` | `Playerbot.GuildOrders.Enable` (0), `.MaxCount` (100), `.CraftParts` (0), `.AuctionMaxGold` (0) | 0085 | ClassicGuildOrder, ClassicCraftPlan | **gathering and mail delivery confirmed** 2026-12-26 (two orders of 100 linen cloth, from the order log); open: parts, crafting, auction house; known: one herb order stood still at 26 of 100, cause unknown |
 | Guild orders mailed at a mailbox, sent items counted | `79486d9` | – (with `Playerbot.GuildOrders.Enable`) | – | ClassicGuildOrder | open |
 | Professions without a trainer | `93fe029` | `Playerbot.Professions.AutoLearn` (0) | – | ClassicCraftPlan | open |
 | ForeverBots Panel 2.12.0-beta7 | `c6ee94c` | – | – | outside the repository | open |
