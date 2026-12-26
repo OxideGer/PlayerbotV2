@@ -13,6 +13,7 @@ base and are not listed. Details of every change: `git show <commit>`.
 | Go Loot | `828cb9e` | `Playerbot.Remote.GoLoot.Enable` (0) | – | ClassicGoLoot | **confirmed by the player** 2026-12-26: once and on/off (a first version failed and was corrected) |
 | Raid Inventory: trade or mail items | `c7d5b30` | `Playerbot.Remote.GetItems.Enable` (0) | – | ClassicRemoteGet | **confirmed by the player** 2026-12-26: trade and mail |
 | Transmog for bots | `fe8a505` | `Playerbot.Remote.Wardrobe.Enable` (0), `Playerbot.Remote.Wardrobe.AltBots.Enable` (0) | 0085 | ClassicWardrobe (rules only) | companions: works as reported by the player; own characters played as bots: open |
+| Transmog for alt bots: keep the look when played | `5599b6d` | `Playerbot.Remote.Wardrobe.AltBots.OwnOutfitWhenPlayed` (1) | – | none | open |
 | Guild orders with parts and log | `1665f28` | `Playerbot.GuildOrders.Enable` (0), `.MaxCount` (100), `.CraftParts` (0), `.AuctionMaxGold` (0) | 0085 | ClassicGuildOrder, ClassicCraftPlan | **gathering and mail delivery confirmed** 2026-12-26 (two orders of 100 linen cloth, from the order log); open: parts, crafting, auction house; known: one herb order stood still at 26 of 100, cause unknown |
 | Guild orders mailed at a mailbox, sent items counted | `79486d9` | – (with `Playerbot.GuildOrders.Enable`) | – | ClassicGuildOrder | open |
 | Professions without a trainer | `93fe029` | `Playerbot.Professions.AutoLearn` (0) | – | ClassicCraftPlan | open |
