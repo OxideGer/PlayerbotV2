@@ -27,6 +27,8 @@ The new features in detail: [FEATURES.md](FEATURES.md).
 | Old potions, elixirs and bandages to the auction house | `db7702a` | `Playerbot.SelfCare.SellOldSupplies` (0): see [FEATURES.md, 13](FEATURES.md#13-professions-part-2-december-27-2026) | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 | Bots on a guild order wade through brooks in their way | `943e72a` | – | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 | A player's own characters: log in for orders, sell old potions, share supplies; automatic disenchanting leaves their gear alone | `1bc176c` | `Playerbot.GuildOrders.WhileOfflineAlts` (0), `Playerbot.SelfCare.SellOldSuppliesAlts` (0), `Playerbot.SelfCare.ShareSuppliesAlts` (0) | – | all 1,705 passed, none for this alone | open |
+| Raid strategies stage 1, battleground AI with team tactics | `5b441a5` | `Playerbot.Raid.Strategies` (0) | 0086 | ClassicRaidStrategy | open |
+| Spawns known, fishing, spacing, first aid, hand-overs between bots, panel 2.12.0-beta13 | `70904ca` | `Playerbot.GuildOrders.KnowSpawns` (0), `Playerbot.Enchanter.BuyReagents` (0), `Playerbot.Behavior.FollowSpread` (0), `Playerbot.Remote.FishHere.Outfit` (0) | – | ClassicGuildOrder, ClassicFishRules, ClassicFormation, ClassicBotTrade | open |
 
 Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
 
