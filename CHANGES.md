@@ -26,6 +26,7 @@ The new features in detail: [FEATURES.md](FEATURES.md).
 | Professions part 2: fishing, first aid, cooking, enchanting, riding, guild bank, orders without the player, panel 2.12.0-beta12 | `18ebcee` | twelve, all (0) except `Playerbot.Enchanter.MaxQuality` (4): see [FEATURES.md, 13](FEATURES.md#13-professions-part-2-december-27-2026) | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 | Old potions, elixirs and bandages to the auction house | `db7702a` | `Playerbot.SelfCare.SellOldSupplies` (0): see [FEATURES.md, 13](FEATURES.md#13-professions-part-2-december-27-2026) | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 | Bots on a guild order wade through brooks in their way | `943e72a` | – | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
+| A player's own characters: log in for orders, sell old potions, share supplies; automatic disenchanting leaves their gear alone | `1bc176c` | `Playerbot.GuildOrders.WhileOfflineAlts` (0), `Playerbot.SelfCare.SellOldSuppliesAlts` (0), `Playerbot.SelfCare.ShareSuppliesAlts` (0) | – | all 1,705 passed, none for this alone | open |
 
 Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
 
