@@ -20,6 +20,7 @@ keeps the behaviour of the feature it belongs to. "Confirmed" means a player saw
 10. [Add-on messages](#10-add-on-messages)
 11. [Log tags](#11-log-tags)
 12. [Tests and open points](#12-tests-and-open-points)
+13. [Professions part 2 (December 27, 2026)](#13-professions-part-2-december-27-2026)
 
 ## 1. Prepare for Adventure: tools and potions
 
@@ -243,3 +244,40 @@ Full unit test run on December 26, 2026: 599,036 assertions in 1,695 cases, all 
 
 **Still to check in game:** tools and potions, transmog of own characters, the walk to the mailbox, orders with parts and the auction house,
 guild invites, the item list with ranks, and new recipes in the profession window.
+
+## 13. Professions part 2 (December 27, 2026)
+
+Commit `18ebcee`. Every switch below is 0 by default.
+
+| Feature | For the player | Inside | Switch |
+|---|---|---|---|
+| Standing orders repaired | a bot of the group really leaves for its order | `GuildOrders::HasOrder` holds back `idle:owner_escort`; an unreachable node is given up after 45 s | none |
+| Long ways | orders reach far places by road, flight and ship | `OrderTravel` in `GatheringRules.cpp` uses `DriveTravelPlanTo`; up to 40 minutes on the way | none |
+| Fish Here | UTILITY tab or `/fbp fish 20`: the bots fish where the player stands | `Fleet/FishJobs`, `Bot/FishRules.h`, rule `idle:fish_job` | `Playerbot.Remote.FishHere.Enable` |
+| Orders for fish | the bot finds a water that has the fish, buys a pole if it has none, and with `CraftParts` cooks the dish | source `Fish` in `Bot/CraftPlan.h`; zones from `fishing_loot_template` | `Playerbot.GuildOrders.Fish` |
+| Guild bank | an order goes into the guild bank, and materials come out of it; Raid Inventory has a "Guild Bank" button | `Fleet/GuildBankStock` reads content and rights from the database, the moves use the game's own function | `Playerbot.GuildOrders.GuildBank` |
+| Orders without the player | go on after a restart although the player is offline | pool bots log in 90 s after the start; own characters never do | `Playerbot.GuildOrders.WhileOffline` |
+| Fishing pole | Prepare for Adventure buys one | `Session/RemotePrep` | `Playerbot.Remote.Prep.FishingPole` |
+| First aid | bots make bandages from cloth and bandage the wounded when no healer is near | `Fleet/SelfCare`, `Bot/SelfCareRules.h` | `Playerbot.SelfCare.FirstAid` |
+| Cooking | bots cook what they carry, at a fire or an own campfire | `Fleet/SelfCare` | `Playerbot.SelfCare.Cooking` |
+| Sharing | a bot without bandages or potions gets some; the giver keeps 3 | automatic plan `SUPPLY_SHARE` in `Session/GroupOrders` | `Playerbot.SelfCare.ShareSupplies` |
+| Enchanting | a bot enchants or disenchants for the player over a trade | `Session/EnchantDesk`, `Api/BotTradeShop` | `Playerbot.Enchanter.Service` |
+| Gear to the enchanter | gear no bot and not the player would wear is taken apart, **for good** | automatic plan `DISENCHANT`, or by mail | `Playerbot.Enchanter.AutoDisenchant`, `.MaxQuality` (4) |
+| Riding | the bots learn the player's rank and get the mount of their race | `Fleet/RidingShare` | `Playerbot.Riding.ShareWithBots` |
+
+**Database.** No migration. `playerbot_v2_guild_order.away` holds flags now: 1 = away from the group, 2 = into the guild bank.
+
+**Add-on messages.** `GROUP_FISH` and the `GET_ITEMS` mode `bank` (`Session/GroupOrders.h`), `ENCH_CAPS_REQ`, `ENCH_LIST_REQ`, `ENCH_START`,
+`ENCH_STOP` (`Session/EnchantDesk.h`). `ORDER_NEW` has a sixth field (1 = guild bank), `ORDER_CAPS_RESP` a last one (guild bank on), and the
+bot record of `ORDER_LIST_RESP` an eighth (professions).
+
+**Log tags.** `[fish_job]`, `[selfcare]`, `[enchant]`, `[riding]`, and as before `[guild_order]` and `[group_orders]`.
+
+**Tests.** Full unit test run: 1,704 cases, all passed. New: `ClassicFishRules`, `ClassicSelfCareRules`; extended:
+`ClassicCraftPlan`, `ClassicGuildOrder`, `ClassicRidingTier`, `ClassicRemoteGet`.
+
+**World test** (separate server, no client): orders of offline players after a restart. The bots logged in by themselves, one gathered cloth and
+mailed it, one walked to a lake and fished, one planned its way from Booty Bay over two ships.
+
+**Still to check in game:** everything a client has to show or click: the trades of the enchanter, Fish Here, the guild bank with bought tabs,
+sharing, riding.
