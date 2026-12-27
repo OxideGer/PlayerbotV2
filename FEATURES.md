@@ -261,6 +261,7 @@ Commit `18ebcee`. Every switch below is 0 by default.
 | First aid | bots make bandages from cloth and bandage the wounded when no healer is near | `Fleet/SelfCare`, `Bot/SelfCareRules.h` | `Playerbot.SelfCare.FirstAid` |
 | Cooking | bots cook what they carry, at a fire or an own campfire | `Fleet/SelfCare` | `Playerbot.SelfCare.Cooking` |
 | Sharing | a bot without bandages or potions gets some; the giver keeps 3 | automatic plan `SUPPLY_SHARE` in `Session/GroupOrders` | `Playerbot.SelfCare.ShareSupplies` |
+| Old supplies | a bot that can make a better one of the same kind sells the old ones at the auction house; 5 of a kind stay | `Fleet/OldSupplies` compares the item spells (`Better` in `Bot/SelfCareRules.h`) | `Playerbot.SelfCare.SellOldSupplies` |
 | Enchanting | a bot enchants or disenchants for the player over a trade | `Session/EnchantDesk`, `Api/BotTradeShop` | `Playerbot.Enchanter.Service` |
 | Gear to the enchanter | gear no bot and not the player would wear is taken apart, **for good** | automatic plan `DISENCHANT`, or by mail | `Playerbot.Enchanter.AutoDisenchant`, `.MaxQuality` (4) |
 | Riding | the bots learn the player's rank and get the mount of their race | `Fleet/RidingShare` | `Playerbot.Riding.ShareWithBots` |
@@ -271,7 +272,7 @@ Commit `18ebcee`. Every switch below is 0 by default.
 `ENCH_STOP` (`Session/EnchantDesk.h`). `ORDER_NEW` has a sixth field (1 = guild bank), `ORDER_CAPS_RESP` a last one (guild bank on), and the
 bot record of `ORDER_LIST_RESP` an eighth (professions).
 
-**Log tags.** `[fish_job]`, `[selfcare]`, `[enchant]`, `[riding]`, and as before `[guild_order]` and `[group_orders]`.
+**Log tags.** `[fish_job]`, `[selfcare]`, `[old_supplies]`, `[enchant]`, `[riding]`, and as before `[guild_order]` and `[group_orders]`.
 
 **Tests.** Full unit test run: 1,704 cases, all passed. New: `ClassicFishRules`, `ClassicSelfCareRules`; extended:
 `ClassicCraftPlan`, `ClassicGuildOrder`, `ClassicRidingTier`, `ClassicRemoteGet`.
