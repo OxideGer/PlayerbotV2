@@ -25,6 +25,7 @@ The new features in detail: [FEATURES.md](FEATURES.md).
 | Guild orders: ranks and levels in the item list, panel 2.12.0-beta11 | `5ea90df` | – (with `Playerbot.GuildOrders.Enable`) | – | ClassicGuildOrder | open |
 | Professions part 2: fishing, first aid, cooking, enchanting, riding, guild bank, orders without the player, panel 2.12.0-beta12 | `18ebcee` | twelve, all (0) except `Playerbot.Enchanter.MaxQuality` (4): see [FEATURES.md, 13](FEATURES.md#13-professions-part-2-december-27-2026) | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 | Old potions, elixirs and bandages to the auction house | `db7702a` | `Playerbot.SelfCare.SellOldSupplies` (0): see [FEATURES.md, 13](FEATURES.md#13-professions-part-2-december-27-2026) | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
+| Bots on a guild order wade through brooks in their way | `943e72a` | – | – | ClassicFishRules, ClassicSelfCareRules, ClassicCraftPlan, ClassicGuildOrder, ClassicRidingTier, ClassicRemoteGet | open |
 
 Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
 
