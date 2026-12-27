@@ -29,6 +29,7 @@ The new features in detail: [FEATURES.md](FEATURES.md).
 | A player's own characters: log in for orders, sell old potions, share supplies; automatic disenchanting leaves their gear alone | `1bc176c` | `Playerbot.GuildOrders.WhileOfflineAlts` (0), `Playerbot.SelfCare.SellOldSuppliesAlts` (0), `Playerbot.SelfCare.ShareSuppliesAlts` (0) | – | all 1,705 passed, none for this alone | open |
 | Raid strategies stage 1, battleground AI with team tactics | `5b441a5` | `Playerbot.Raid.Strategies` (0) | 0086 | ClassicRaidStrategy | open |
 | Spawns known, fishing, spacing, first aid, hand-overs between bots, panel 2.12.0-beta13 | `70904ca` | `Playerbot.GuildOrders.KnowSpawns` (0), `Playerbot.Enchanter.BuyReagents` (0), `Playerbot.Behavior.FollowSpread` (0), `Playerbot.Remote.FishHere.Outfit` (0) | – | ClassicGuildOrder, ClassicFishRules, ClassicFormation, ClassicBotTrade | open |
+| Long walks through a city gate, flight master, Disenchant learned, Collect & Disenchant, panel 2.12.0-beta14 | `428b5af` | `Playerbot.Behavior.LongWalksOnPath` (0), `Playerbot.Enchanter.Collect` (0) |
 
 Migration 0085 is `sql/playerbot_v2/0085_bot_look_and_guild_orders.sql` (characters database). It only adds three tables.
 
