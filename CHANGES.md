@@ -7,6 +7,26 @@ The new features in detail: [FEATURES.md](FEATURES.md).
 
 "Default" is the value in `playerbot.conf.dist`. "Open" means: on the beta server, not confirmed in game.
 
+## Hyjal Summit and raids, December 28, 2026 to January 1, 2027
+
+A raid of 20 bots, led by a player, has beaten all 13 bosses of Hyjal Summit on the beta server. Every boss has its own rules in
+`Bot/Raid/RaidEncounterData_Forever.cpp`, tied to its creature id. They need the Hyjal Summit changes of the core to play as described.
+One commit per step: `git log --oneline f4cd52c..`.
+
+| Change | Commit | Switches (default) | Game test |
+|---|---|---|---|
+| Core 0.1.45 and 0.1.45.1 merged | `4a0ded7`, `b903415` | – | – |
+| Raids play a boss on their own after "pull" (so far Bandalar) | `c035558` | `Playerbot.Raid.SelfPlay` (**1**) | Bandalar beaten |
+| A bot is ready only with full health and mana | `5855a92` | `Playerbot.Behavior.ReadyCheckFullPct` (**98**) | open |
+| Kathris the Haunted: tank swaps, Shadow Vent | `d98ad56` | – | beaten |
+| Council of Thorns | `701f85c` | – | beaten |
+| Nythus the Dreambound | `4372be2` | – | beaten |
+| The Wild King | `f9d41af` | – | beaten 2027-01-01 |
+| Dead tanks are raised first | `e229245` | – | test fights only |
+| Delete items no vendor buys, panel 2.12.0-beta16 | `3f1f6a1` | `Playerbot.Remote.Delete.Enable` (0) | open |
+| Fish Here shows the real answer, panel 2.12.0-beta17 | `8e46e3a` | – | open |
+| Prepare for Adventure: an enchanter gets its runed rod | `f5db93d` | `Playerbot.Remote.Prep.PotionDelivery` (0) | open |
+
 ## New features, December 26, 2026
 
 | Feature | Commit | Switches (default) | Database | Unit tests | Game test |
